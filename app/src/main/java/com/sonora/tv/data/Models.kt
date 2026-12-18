@@ -1,6 +1,6 @@
 package com.sonora.tv.data
 
-enum class SourceKind { DRIVE, WEBDAV, ITUNES }
+enum class SourceKind { DRIVE, WEBDAV, ITUNES, FTP, LOCAL }
 
 data class RemoteEntry(
     val name: String,
@@ -37,6 +37,11 @@ data class SourceSettings(
     val webDavUrl: String,
     val webDavUsername: String,
     val webDavPassword: String,
+    val ftpHost: String = "",
+    val ftpPort: Int = 21,
+    val ftpUsername: String = "",
+    val ftpPassword: String = "",
+    val ftpRoot: String = "/",
 )
 
 object AudioFiles {

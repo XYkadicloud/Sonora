@@ -17,12 +17,22 @@ object TvUi {
     const val WHITE = 0xFFF8F8FA.toInt()
     const val MUTED = 0xFF9DA0AA.toInt()
 
-    fun dp(context: Context, value: Float): Int = (value * context.resources.displayMetrics.density + 0.5f).toInt()
+    // Design baseline is 1280x720 px. TVs report wildly different densities
+    // (a 720p panel may claim xhdpi, shrinking the dp canvas to 640x360),
+    // so scale from physical width instead: 720p=1.0, 1080p=1.5, 4K=3.0.
+    fun scale(context: Context): Float =
+        (context.resources.displayMetrics.widthPixels / 1280f).coerceIn(0.6f, 3f)
+
+    fun dp(context: Context, value: Float): Int = (value * scale(context) + 0.5f).toInt()
+
+    fun textPx(context: Context, view: android.widget.TextView, size: Float) {
+        view.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, size * scale(context))
+    }
 
     fun text(context: Context, value: String, sizeSp: Float, bold: Boolean = false, color: Int = WHITE): TextView =
         TextView(context).apply {
             text = value
-            textSize = sizeSp
+            setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, sizeSp * scale(context))
             setTextColor(color)
             if (bold) setTypeface(typeface, Typeface.BOLD)
             gravity = Gravity.CENTER_VERTICAL
@@ -65,14 +75,10 @@ object TvUi {
     fun horizontal(context: Context, gapDp: Int = 12): LinearLayout = LinearLayout(context).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        clipChildren = false
-        clipToPadding = false
     }
 
     fun vertical(context: Context): LinearLayout = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
-        clipChildren = false
-        clipToPadding = false
     }
 
     fun space(context: Context, widthDp: Int = 0, heightDp: Int = 0): View = View(context).apply {

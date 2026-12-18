@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>Sonora TV 设计稿</title><style>
+*{box-sizing:border-box;margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+body{background:#000;color:#fff;padding:32px}
+h1{font-size:28px;margin:24px 0 4px}.sub{color:#999;margin-bottom:20px}
+.screen{background:linear-gradient(160deg,#2a0a10,#000 60%);border-radius:20px;padding:36px 48px;margin-bottom:40px;aspect-ratio:16/9;overflow:hidden}
+.nav{display:flex;gap:28px;font-size:20px;font-weight:700;color:#aaa;margin-bottom:28px}
+.nav .on{color:#fff}.nav .on::after{content:"";display:block;height:4px;background:#fa2d48;border-radius:2px;margin-top:6px}
+.big{font-size:44px;font-weight:800;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.card .art{aspect-ratio:1;border-radius:14px;margin-bottom:10px}
+.card.focus .art{outline:4px solid #fff;transform:scale(1.05)}
+.card b{font-size:17px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card span{color:#999;font-size:14px}
+.a1{background:linear-gradient(135deg,#fa2d48,#7a0c1d)}.a2{background:linear-gradient(135deg,#5e5ce6,#1c1c3a)}.a3{background:linear-gradient(135deg,#30d158,#0a3d1a)}.a4{background:linear-gradient(135deg,#ff9f0a,#5c3700)}.a5{background:linear-gradient(135deg,#64d2ff,#0a3550)}.a6{background:linear-gradient(135deg,#bf5af2,#3a1454)}
+.play{display:flex;gap:56px;align-items:center;height:100%}
+.cover{width:42%;aspect-ratio:1;border-radius:20px;background:linear-gradient(135deg,#fa2d48,#3a0510);box-shadow:0 30px 80px rgba(250,45,72,.35);display:flex;align-items:center;justify-content:center;font-size:120px}
+.right{flex:1}.title{font-size:40px;font-weight:800}.artist{color:#fa2d48;font-size:24px;margin:6px 0 28px}
+.lyric{font-size:26px;font-weight:700;color:#666;line-height:1.9}.lyric .cur{color:#fff;font-size:32px}
+.bar{height:6px;background:#444;border-radius:3px;margin:28px 0 10px}.bar i{display:block;width:38%;height:100%;background:#fff;border-radius:3px}
+.times{display:flex;justify-content:space-between;color:#999}
+.ctrl{font-size:34px;letter-spacing:36px;margin-top:18px}
+.searchbox{background:#222;border-radius:14px;padding:18px 24px;font-size:24px;color:#888;margin-bottom:28px}
+.row{display:flex;align-items:center;gap:20px;padding:14px 18px;border-radius:14px}
+.row.focus{background:#2c2c2e;outline:3px solid #fff}
+.row .art{width:64px;height:64px;border-radius:10px;flex:none}
+.row b{font-size:20px}.row span{color:#999;display:block}
+.tag{margin-left:auto;color:#fa2d48;border:1px solid #fa2d48;padding:4px 12px;border-radius:20px;font-size:14px}
+.note{color:#999;line-height:1.8}
+</style></head><body>
+<h1>Sonora TV — 设计稿</h1><div class="sub">Apple Music 深色风格 · 红 accent #fa2d48 · 电视 16:9 · 遥控焦点白框放大 · 低配：静态渐变背景，无实时模糊动画</div>
+
+<h1>1. 首页 / 资料库</h1><div class="sub">Drive / WebDAV / 网络歌曲统一网格，D-pad 移动焦点</div>
+<div class="screen"><div class="nav"><span class="on">主页</span><span>资料库</span><span>搜索</span><span>来源</span><span>设置</span></div>
+<div class="big">最近播放</div><div class="grid">
+<div class="card focus"><div class="art a1"></div><b>夜曲</b><span>周杰伦 · Drive</span></div>
+<div class="card"><div class="art a2"></div><b>晴天</b><span>周杰伦 · Drive</span></div>
+<div class="card"><div class="art a3"></div><b>Lemon</b><span>米津玄師 · WebDAV</span></div>
+<div class="card"><div class="art a4"></div><b>アイドル</b><span>YOASOBI · 网络</span></div>
+<div class="card"><div class="art a5"></div><b>Blinding Lights</b><span>The Weeknd</span></div>
+<div class="card"><div class="art a6"></div><b>残酷な天使のテーゼ</b><span>高桥洋子</span></div>
+</div></div>
+
+<h1>2. 播放页</h1><div class="sub">左大封面，右同步歌词当前行高亮放大，底部进度与控制</div>
+<div class="screen"><div class="play"><div class="cover">♪</div><div class="right">
+<div class="title">夜曲</div><div class="artist">周杰伦 — 十一月的萧邦</div>
+<div class="lyric">为你弹奏肖邦的夜曲<br><span class="cur">纪念我死去的爱情</span><br>跟夜风一样的声音<br>心碎的很好听</div>
+<div class="bar"><i></i></div><div class="times"><span>1:23</span><span>-2:34</span></div>
+<div class="ctrl">⏮ ⏸ ⏭</div></div></div></div>
+
+<h1>3. 搜索页（网络歌曲）</h1><div class="sub">iTunes 试听标注清楚，可扩展完整音源</div>
+<div class="screen"><div class="nav"><span>主页</span><span>资料库</span><span class="on">搜索</span><span>来源</span><span>设置</span></div>
+<div class="searchbox">🔍 搜索歌曲、歌手、专辑…</div>
+<div class="row focus"><div class="art a1"></div><div><b>夜曲</b><span>周杰伦</span></div><span class="tag">30秒试听</span></div>
+<div class="row"><div class="art a2"></div><div><b>夜的第七章</b><span>周杰伦</span></div><span class="tag">30秒试听</span></div>
+<div class="row"><div class="art a3"></div><div><b>千里之外</b><span>周杰伦 / 费玉清</span></div><span class="tag">30秒试听</span></div>
+</div>
+<p class="note">说明：封面为占位渐变，实际显示专辑图（降采样缓存）；背景由封面主色静态渐变，性能模式默认开，无动画。</p>
+</body></html>
